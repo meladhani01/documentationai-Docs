@@ -1,0 +1,166 @@
+---
+title: Integrations with Melad Hani
+description: Connect Melad Hani to external services to streamline your documentation workflow and enhance functionality.
+---
+
+## Overview
+
+Melad Hani supports seamless integrations with third-party services, enabling you to automate workflows, send notifications, and extend functionality for your church and diocese management. Whether you manage theological courses or spiritual guidance, these integrations help you connect with tools for notifications, data syncing, and custom automations.
+
+<Columns cols={3}>
+  <Card title="Webhooks" icon="zap" href="#webhooks">
+    Receive real-time events for course enrollments and guidance sessions.
+  </Card>
+  <Card title="REST API" icon="code" href="#api">
+    Build custom integrations with full programmatic access.
+  </Card>
+  <Card title="Third-Party Apps" icon="share-2" href="#third-party">
+    Connect to Zapier, Slack, and church management platforms.
+  </Card>
+</Columns>
+
+## Third-Party App Connections
+
+Connect Melad Hani to popular services using OAuth or API keys. Start by navigating to your account settings and selecting "Integrations."
+
+<Tabs>
+  <Tab title="Zapier" icon="zap">
+    Create zaps to trigger actions on new course registrations.
+    
+    <Steps>
+      <Step title="Connect Account">
+        Visit Zapier and search for Melad Hani.
+      </Step>
+      <Step title="Authorize">
+        Grant permissions for events like `course.enrolled`.
+      </Step>
+      <Step title="Test Trigger">
+        Enroll a test user to verify the connection.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Slack" icon="message-circle">
+    Send notifications to your church Slack channel for new guidance requests.
+    
+    ```javascript
+    // Example Slack payload from webhook
+    {
+      "text": "New spiritual guidance request from John Doe",
+      "course": "Theology 101"
+    }
+    ```
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Check the Melad Hani app directory for official integrations with church tools like Planning Center and ChurchTrac.
+</Callout>
+
+## Webhook Setup
+
+Set up webhooks to receive instant notifications for key events such as course completions or session bookings.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Go to Settings > Webhooks > New Webhook.
+    
+    Enter your endpoint URL, e.g., `https://your-webhook-url.com/meladhan.i`.
+  </Step>
+  <Step title="Select Events">
+    Choose events like `user.enrolled` or `session.completed`.
+  </Step>
+  <Step title="Verify and Test">
+    Click "Test" to send a sample payload.
+  </Step>
+</Steps>
+
+```mermaid
+sequenceDiagram
+    participant M as Melad Hani
+    participant W as Your Webhook
+    participant DB as Database
+    M->>W: POST /webhook (Event Data)
+    W->>DB: Store/Update
+    DB->>W: ACK
+    W->>M: 200 OK
+```
+
+## API Access for Custom Integrations
+
+Access Melad Hani's REST API at `https://api.example.com/v1` to build custom solutions. Authenticate with a bearer token.
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer `{YOUR_API_TOKEN}`
+</ParamField>
+
+<ParamField query="church_id" param-type="string" required="false">
+  Filter by specific church or diocese ID.
+</ParamField>
+
+<Request tabs="JavaScript,cURL">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/courses', {
+    headers: {
+      'Authorization': 'Bearer YOUR_API_TOKEN'
+    }
+  });
+  const courses = await response.json();
+  ```
+  ```bash
+  curl -H "Authorization: Bearer YOUR_API_TOKEN" \
+       https://api.example.com/v1/courses
+  ```
+</Request>
+
+<Response tabs="200">
+  ```json
+  {
+    "courses": [
+      {
+        "id": "course_123",
+        "title": "Theology Basics",
+        "enrollments": 45
+      }
+    ]
+  }
+  ```
+</Response>
+
+## Export and Import Options
+
+Export your data for backups or migrations, and import from other systems.
+
+<CodeGroup tabs="Export JSON,Import CSV">
+  ```bash
+  # Export courses to JSON
+  curl -H "Authorization: Bearer YOUR_API_TOKEN" \
+       https://api.example.com/v1/export/courses > courses.json
+  ```
+  ```bash
+  # Import users from CSV
+  curl -X POST -F "file=@users.csv" \
+       -H "Authorization: Bearer YOUR_API_TOKEN" \
+       https://api.example.com/v1/import/users
+  ```
+</CodeGroup>
+
+## Compatibility with Church Management Tools
+
+Melad Hani integrates smoothly with leading church platforms.
+
+<Columns cols={2}>
+  <Card title="Planning Center" icon="calendar" href="#" horizontal>
+    Sync courses with event calendars and people data.
+  </Card>
+  <Card title="Church Community Builder" icon="users" href="#" horizontal>
+    Import member lists for targeted spiritual guidance.
+  </Card>
+</Columns>
+
+<Expandable title="Advanced Compatibility Notes" default-open="false">
+  Use webhooks for real-time syncing. Ensure your tools support HMAC signatures for security.
+</Expandable>
+
+<Callout kind="info">
+  For custom integrations or support, contact support@meladhan.i or visit the developer portal.
+</Callout>

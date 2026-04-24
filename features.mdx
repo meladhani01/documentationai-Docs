@@ -1,0 +1,132 @@
+---
+title: Core Features of Melad Hani
+description: Explore the essential tools for organizing project documentation, including support for multilingual content and collaboration.
+---
+
+## Overview
+
+Melad Hani provides a comprehensive platform for churches and dioceses to manage theological courses and spiritual guidance resources. You can organize documents efficiently, collaborate with teams, and deliver content in multiple languages. This guide covers the core features that streamline your workflow.
+
+<Columns cols={2}>
+  <Card title="Document Organization" icon="folder" href="/docs/organization">
+    Structure your theological materials with hierarchical folders and tags.
+  </Card>
+  <Card title="Collaboration Tools" icon="users" href="/docs/collaboration">
+    Share resources securely with team members and parishes.
+  </Card>
+  <Card title="Multilingual Support" icon="globe" href="/docs/multilingual">
+    Create content in Arabic, English, and Spanish effortlessly.
+  </Card>
+  <Card title="Course Creation" icon="book-open" href="/docs/courses">
+    Build interactive theological courses with embedded media.
+  </Card>
+  <Card title="Spiritual Guidance" icon="heart" href="/docs/guidance">
+    Manage counseling sessions and resource libraries.
+  </Card>
+</Columns>
+
+## Document Organization and Management
+
+Organize your project documentation using intuitive folder structures and metadata tags. You create custom hierarchies for theological texts, course outlines, and guidance notes.
+
+<Steps>
+  <Step title="Create Folders" icon="folder-plus">
+    Navigate to the dashboard and select "New Folder". Name it based on topics like "Theological Courses" or "Spiritual Guidance".
+
+    ```bash
+    curl -X POST https://api.example.com/folders \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -d '{"name": "Theological Courses", "parentId": null}'
+    ```
+  </Step>
+  <Step title="Add Tags" icon="tag">
+    Assign tags such as `arabic`, `beginner`, or `advanced` to each document for easy searching.
+  </Step>
+  <Step title="Search and Filter" icon="search">
+    Use the global search to find resources by keyword, tag, or language.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use consistent naming conventions like "Course-[Topic]-[Language]" to maintain order across large libraries.
+</Callout>
+
+## Collaboration and Sharing Tools
+
+Invite team members to collaborate on documents in real-time. You control permissions for viewing, editing, or commenting.
+
+<Tabs>
+  <Tab title="Invite Users" icon="user-plus">
+    Share links with granular access controls.
+
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      const response = await fetch('https://api.example.com/docs/YOUR_DOC_ID/invite', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+        body: JSON.stringify({ email: 'user@example.com', role: 'editor' })
+      });
+      ```
+      ```python
+      import requests
+      response = requests.post(
+        'https://api.example.com/docs/YOUR_DOC_ID/invite',
+        headers={'Authorization': 'Bearer YOUR_API_KEY'},
+        json={'email': 'user@example.com', 'role': 'editor'}
+      )
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Version History" icon="git-branch">
+    Track changes and revert to previous versions easily.
+  </Tab>
+</Tabs>
+
+## Multilingual Content Support
+
+Melad Hani supports Arabic, English, and Spanish out of the box. You toggle languages per document or globally.
+
+```mermaid
+graph TD
+    A[Create Document] --> B[Select Language]
+    B --> C[Arabic Content]
+    B --> D[English Content]
+    B --> E[Spanish Content]
+    C --> F[Publish]
+    D --> F
+    E --> F
+```
+
+## Theological Course Creation
+
+Build courses with modules, quizzes, and videos. Embed spiritual guidance resources directly.
+
+<Expandable title="Advanced Course API Example" default-open="false">
+  Use the API to automate course setup.
+
+  ```javascript
+  const course = await fetch('https://api.example.com/courses', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer YOUR_API_KEY', 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      title: 'Introduction to Theology',
+      modules: [{ title: 'Module 1', language: 'arabic' }],
+      theologicalTags: ['beginner', 'church']
+    })
+  }).then(res => res.json());
+  ```
+</Expandable>
+
+## Spiritual Guidance Resource Handling
+
+Centralize counseling notes, prayer requests, and media. You categorize by diocese or theme for quick access.
+
+| Feature | Description | Supported Formats |
+|---------|-------------|-------------------|
+| Prayer Requests | Secure submission form | Text, Audio |
+| Guidance Notes | Rich text editor | Markdown, HTML |
+| Media Library | Upload sermons/videos | MP4, MP3, PDF |
+
+<Callout kind="info">
+  All features integrate seamlessly. Start with document organization, then enable collaboration for your team.
+</Callout>

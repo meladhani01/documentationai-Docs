@@ -1,0 +1,110 @@
+---
+title: Changelog
+description: Stay updated with the latest releases, new features, and improvements in Melad Hani.
+---
+
+## Recent Releases
+
+Stay informed about Melad Hani's evolution. You can track all changes here, from new theological course features to spiritual guidance enhancements for churches and dioceses.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added multi-language support for Arabic, English, and Spanish in course interfaces.
+- Introduced spiritual guidance scheduling with calendar integration for dioceses.
+- New dashboard analytics for tracking course enrollments and user engagement.
+
+## Improvements
+
+- Enhanced mobile responsiveness for better access on church tablets and phones.
+- Optimized API performance, reducing load times by `>30%`.
+
+## Bug Fixes
+
+- Fixed authentication issues during peak registration hours.
+- Resolved export errors for course certificates.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Role-based access for church admins, instructors, and students.
+- Integrated video streaming for live theological sessions.
+
+## Bug Fixes
+
+- Corrected currency display for EGP and USD in donation modules.
+- Patched notification delivery failures in Arabic locales.
+
+## Improvements
+
+- Streamlined user registration with phone verification (`+201096174155` format support).
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## Initial Release
+
+- Core platform for managing theological courses and spiritual guidance.
+- User authentication and multi-tenancy for churches and dioceses.
+- Basic admin dashboard with course creation tools.
+
+## Breaking Changes
+
+- Updated API base URL to `https://api.melad-hani.com/v1`.
+
+</Update>
+
+## Upcoming Features
+
+<Columns cols={2}>
+  <Card title="AI-Powered Guidance" icon="zap" href="/guides/ai-features">
+    Personalized spiritual recommendations using course data.
+  </Card>
+  <Card title="Community Forums" icon="users" href="/features/community">
+    Discussion boards for church members.
+  </Card>
+</Columns>
+
+<Callout kind="info">
+  To update Melad Hani, run `npm update melad-hani-sdk` in your project directory. Check the [GitHub releases](https://github.com/melad-hani/releases) for migration guides.
+</Callout>
+
+## Update Process
+
+<Steps>
+  <Step title="Backup Data" icon="database">
+    Export your courses and user data via the admin panel.
+  </Step>
+  <Step title="Install Update" icon="download">
+    
+````bash
+npm install melad-hani@latest
+````
+
+  </Step>
+  <Step title="Run Migrations" icon="settings">
+    
+````bash
+npx melad-hani migrate
+````
+
+  </Step>
+  <Step title="Test Deployment" icon="check-circle">
+    Verify course access at `https://dashboard.melad-hani.com`.
+  </Step>
+</Steps>
+
+## Roadmap Teasers
+
+<Expandable title="Q4 2024 Priorities" default-open="true">
+  Focus on webhook integrations for real-time notifications and advanced reporting for dioceses. Expect beta access soon via early signup.
+</Expandable>
+
+<Expandable title="2025 Vision">
+  Full mobile app launch and expanded language support including Coptic dialects.
+</Expandable>
